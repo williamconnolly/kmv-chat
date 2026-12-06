@@ -1,52 +1,32 @@
-# KMVChat
+# PC Build Picker
 
-A simple live chat webapp.
+A React and TypeScript starter for a PC build sharing exercise.
 
-## Stack
+## Run locally
 
-- Backend: FastAPI + SQLite
-- Frontend: React + Vite + TypeScript
-- Realtime: WebSockets
-
-## Prerequisites
-
-Install these tools before running the app:
-
-- **[uv](https://docs.astral.sh/uv/)** — Python package/environment manager,
-  used to install backend dependencies and run the server. Requires Python
-  **3.11+** (uv can install a suitable version for you).
-- **[Node.js](https://nodejs.org/) 18+** with **npm** — used to install and run
-  the frontend (Vite + React).
-- **make** — used to run the `backend`, `frontend`, and `reset` targets in the
-  [`Makefile`](./Makefile). Preinstalled on macOS (via Xcode Command Line
-  Tools) and most Linux distributions.
-
-No Docker or standalone database is required — the backend uses SQLite and
-creates its database file automatically (see below).
-
-## Running locally
-
-Start the backend (runs on http://localhost:8000):
+Use Node.js 20 or newer and npm.
 
 ```sh
-uv sync
-make backend
+cd frontend
+npm ci
+npm run dev
 ```
 
-Start the frontend:
+Open the local URL Vite prints. Run `npm run build` to type-check and build the app.
 
-```sh
-npm install
-make frontend
-```
+## Exercise
 
-Open http://localhost:5173. The first screen is sign-up, or use **Explore with
-the demo account** to prefill `user` / `password` and inspect existing rooms
-and messages immediately.
+Implement sharing for the supplied PC build picker. A user can already select one
+part per slot and review their selections. Once every slot is filled, they should
+be able to share a URL that restores the exact parts in a fresh browser session.
 
-The backend automatically creates a persistent SQLite database at
-`backend/data/chat.db`; no Docker or database installation is required. On the
-first run, it installs the committed baseline fixture with demo users, rooms,
-and messages. The database is ignored by Git, so each local clone has its own
-data. To reset your local chat data and reinstall the fixture, stop the backend
-and run `make reset`.
+- The app has no accounts. Creating a link must work without writing any
+  server-side state. A recipient needs only the URL and the app's fixed catalog.
+- Every complete build must be shareable. The catalog is a fictional fixture, so
+  any combination of parts is allowed.
+- An invalid link should give the user feedback and leave the picker usable.
+
+The starter includes the catalog, selection form, summary, and a share button
+with a placeholder handler. You can start with any reversible URL format. Under
+`frontend/src`, `catalog.ts` defines the slots and SKU IDs, and `App.tsx` owns
+selections and the share button.

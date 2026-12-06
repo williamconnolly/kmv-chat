@@ -1,17 +1,14 @@
 {
-  "name": "kmvchat-frontend",
+  "name": "pc-build-picker",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "tsc --noEmit && vite build",
     "preview": "vite preview"
   },
   "dependencies": {
-    "@mantine/core": "^7.17.8",
-    "@mantine/hooks": "^7.17.8",
-    "@tabler/icons-react": "^3.44.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0"
   },
