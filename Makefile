@@ -1,10 +1,7 @@
-.PHONY: backend frontend reset
-
-backend:
-	cd backend && uv run uvicorn main:app --reload
+.PHONY: frontend build
 
 frontend:
 	cd frontend && npm run dev
 
-reset:
-	rm -f backend/data/chat.db
+build:
+	cd frontend && npm run build
