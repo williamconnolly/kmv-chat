@@ -30,3 +30,15 @@ The starter includes the catalog, selection form, summary, and a share button
 with a placeholder handler. You can start with any reversible URL format. Under
 `frontend/src`, `catalog.ts` defines the slots and SKU IDs, and `App.tsx` owns
 selections and the share button.
+
+## Screenshots
+
+### Empty picker
+
+![Empty picker with six unselected slots and a disabled share button](docs/screenshots/empty-picker.png)
+
+### Completed build
+
+Clicking **Copy share link** displays the starter's placeholder message.
+
+![Completed build with all six parts in the summary and the share placeholder message](docs/screenshots/completed-build.png)
